@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Three Spheres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 10px 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: none;
+      color: var(--mid-gray);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); transform: translateY(-3px); }
+    .project-thumb {
+      aspect-ratio: 16/9;
+      background: var(--near-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+      transition: opacity 0.3s ease, transform 0.4s ease;
+    }
+    .project-card:hover .project-thumb img { opacity: 0.8; transform: scale(1.03); }
+    .project-thumb__play {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .project-thumb__play::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 16px solid rgba(255,255,255,0.8);
+      margin-left: 4px;
+    }
+    .project-info { padding: 20px 24px; }
+    .project-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .project-info h3 { font-size: 18px; margin-bottom: 4px; color: var(--near-black); }
+    .project-info p { font-size: 14px; color: #777; }
+  </style>
+</head>
+<body>
+
+  <nav id="nav" class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="assets/logos/logo-h-white-agency.png" alt="Three Spheres" /></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="nav__cta">Get a quote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95)), url('assets/images/headers/header-portfolio.png'); background-size: cover; background-position: center;">
+    <div class="page-header__inner">
+      <p class="tagline">Our work</p>
+      <h1 class="underline-red">Portfolio</h1>
+      <p style="margin-top:16px;color:var(--mid-gray);max-width:520px;font-size:17px;">Selected projects across video editing, production, and concept development.</p>
+    </div>
+  </div>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="editing">Video Editing</button>
+        <button class="filter-btn" data-filter="shoots">Production Shoots</button>
+        <button class="filter-btn" data-filter="concept">Concept Development</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="project-card" data-type="shoots">
+          <div class="project-thumb"><img src="assets/photos/hero-production.png" alt="Accenture Executive Profile shoot" /><div class="project-thumb__play"></div></div>
+          <div class="project-info"><span class="project-badge">Production Shoot</span><h3>Accenture Executive Profile</h3><p>Executive interview series — 1-day shoot, Makati</p></div>
+        </div>
+        <div class="project-card" data-type="editing">
+          <div class="project-thumb"><img src="assets/photos/portfolio-01.png" alt="Globe Campaign Highlights edit" /><div class="project-thumb__play"></div></div>
+          <div class="project-info"><span class="project-badge">Video Editing</span><h3>Globe Campaign Highlights</h3><p>Event highlight reel — same-day edit</p></div>
+        </div>
+        <div class="project-card" data-type="concept">
+          <div class="project-thumb"><img src="assets/photos/about-bts.png" alt="PMFTC Brand Film concept" /><div class="project-thumb__play"></div></div>
+          <div class="project-info"><span class="project-badge">Concept Development</span><h3>PMFTC Brand Film</h3><p>Full creative development — brief to final storyboard</p></div>
+        </div>
+        <div class="project-card" data-type="editing">
+          <div class="project-thumb"><img src="assets/photos/portfolio-02.png" alt="CIIT Recruitment Video edit" /><div class="project-thumb__play"></div></div>
+          <div class="project-info"><span class="project-badge">Video Editing</span><h3>CIIT Recruitment Video</h3><p>HR recruitment narrative edit</p></div>
+        </div>
+        <div class="project-card" data-type="shoots">
+          <div class="project-thumb"><img src="assets/photos/portfolio-03.png" alt="Propeller Brand Shoot" /><div class="project-thumb__play"></div></div>
+          <div class="project-info"><span class="project-badge">Production Shoot</span><h3>Propeller Brand Shoot</h3><p>Cinematic brand shoot — real estate sector</p></div>
+        </div>
+        <div class="project-card" data-type="concept">
+          <div class="project-thumb"><img src="assets/photos/hero-production.png" alt="Culture Blends Social Series" /><div class="project-thumb__play"></div></div>
+          <div class="project-info"><span class="project-badge">Concept Development</span><h3>Culture Blends Social Series</h3><p>Social content concept — 12-episode scripted series</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--red);padding:80px 24px;text-align:center;">
+    <div class="container">
+      <h2 style="color:var(--white);margin-bottom:12px;">Want to see more?</h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:18px;margin-bottom:32px;">Get in touch and we'll share the full reel relevant to your brief.</p>
+      <a href="contact.html" class="btn btn--ghost-white">Start a project</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div><img src="assets/logos/logo-h-white-agency.png" alt="Three Spheres" style="height:36px;margin-bottom:16px;" /><p class="footer__desc">A video production agency for corporate communicators.</p></div>
+      <div class="footer__col"><h4>Services</h4><ul><li><a href="services.html#editing">Video Editing</a></li><li><a href="services.html#shoots">Production Shoots</a></li><li><a href="services.html#concept">Concept Dev</a></li></ul></div>
+      <div class="footer__col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer__col"><h4>Get in touch</h4><ul><li><a href="mailto:hello@threespheres.net">hello@threespheres.net</a></li><li><a href="tel:+639178176295">+63 917-817-6295</a></li><li><span style="color:var(--mid-gray)">Makati, Metro Manila</span></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 Three Spheres Inc.</span><span>A Video Production Agency for Corporate Communicators</span></div>
+  </footer>
+  <script>
+    window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);});
+    document.getElementById('navToggle').addEventListener('click',()=>{document.getElementById('nav').classList.toggle('nav--open');});
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.type === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

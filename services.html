@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services & Pricing — Three Spheres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── SERVICE PILLARS ── */
+    .pillar { padding: 80px 24px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .pillar--light { background: var(--off-white); }
+    .pillar--dark  { background: var(--near-black); }
+    .pillar--light h2,
+    .pillar--light h3,
+    .pillar--light h4 { color: var(--near-black); }
+    .pillar--light .pillar__desc,
+    .pillar--light .deliverables li { color: #555; }
+    .pillar--light .deliverables h4 { color: #888; }
+    .pillar--light .deliverables li::before { background: var(--red); }
+    .pillar__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .pillar__num {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--red);
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+    .pillar h2 { margin-bottom: 16px; }
+    .pillar__desc { font-size: 17px; color: var(--mid-gray); margin-bottom: 36px; line-height: 1.7; max-width: 480px; }
+
+    .deliverables { margin-bottom: 0; }
+    .deliverables h4 {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 16px;
+    }
+    .deliverables ul { display: flex; flex-direction: column; gap: 10px; }
+    .deliverables li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+    .deliverables li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* Right column aside */
+    .pillar__aside {
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pillar--light .pillar__aside {
+      background: var(--white);
+      border-color: rgba(0,0,0,0.1);
+    }
+    .pillar--light .pillar__aside-section { border-bottom-color: rgba(0,0,0,0.08); }
+    .pillar--light .price-row-sm { border-bottom-color: rgba(0,0,0,0.08); }
+    .pillar--light .price-row-sm__dots { border-bottom-color: rgba(0,0,0,0.15); }
+    .pillar--light .price-row-sm__name { color: #555; }
+    .pillar--light .price-row-sm__price { color: var(--near-black); }
+    .pillar__aside-section {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillar__aside-section:last-child { border-bottom: none; }
+    .pillar__aside h4 {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 12px;
+    }
+    .pillar__aside p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+    /* Inline price list */
+    .price-list-sm { display: flex; flex-direction: column; }
+    .price-row-sm {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .price-row-sm:last-child { border-bottom: none; }
+    .price-row-sm__name { color: var(--text-muted); flex-shrink: 0; }
+    .price-row-sm__dots { flex: 1; border-bottom: 1px dotted var(--border); margin-bottom: 3px; }
+    .price-row-sm__price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--off-white);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pillar__aside-cta { padding: 24px 32px; }
+
+    /* ── PACKAGES SECTION ── */
+    .packages-section {
+      background: var(--near-black);
+      padding: 80px 24px 0;
+    }
+    .packages-section__header {
+      max-width: var(--max-width);
+      margin: 0 auto 48px;
+    }
+    .packages-section__header h2 { color: var(--white); }
+    .packages-section__header p { color: rgba(255,255,255,0.5); font-size: 17px; margin-top: 12px; max-width: 520px; }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .pkg-card {
+      background: #242424;
+      padding: 40px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease;
+      position: relative;
+    }
+    .pkg-card:hover { background: #2c2c2c; }
+    .pkg-card--featured { background: #2e0508; }
+    .pkg-card--featured:hover { background: #380609; }
+    .pkg-card--featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+    }
+    .pkg-badge {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 28px;
+    }
+    .pkg-card--featured .pkg-badge { color: var(--red); }
+    .pkg-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .pkg-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.65;
+      flex-grow: 1;
+      margin-bottom: 32px;
+    }
+    .pkg-card--featured .pkg-desc { color: rgba(255,255,255,0.6); }
+    .pkg-price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(28px, 3.5vw, 42px);
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .pkg-price small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: rgba(255,255,255,0.3);
+      margin-top: 5px;
+    }
+    .pkg-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+    .pkg-card:hover .pkg-cta,
+    .pkg-card--featured .pkg-cta { color: rgba(255,255,255,0.7); }
+    .pkg-card:hover .pkg-cta,
+    .pkg-card--featured:hover .pkg-cta { color: var(--white); gap: 14px; }
+
+    .packages-secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      max-width: var(--max-width);
+      margin: 2px auto 0;
+    }
+    .pkg-mini {
+      background: #1e1e1e;
+      padding: 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      transition: background 0.2s ease;
+    }
+    .pkg-mini:hover { background: #242424; }
+    .pkg-mini__label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      margin-bottom: 4px;
+    }
+    .pkg-mini__name { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--white); }
+    .pkg-mini__price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20px;
+      color: rgba(255,255,255,0.6);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── RETAINERS ── */
+    .retainers-section { padding: 80px 24px; background: var(--off-white); }
+    .retainers-section__header {
+      max-width: var(--max-width);
+      margin: 0 auto 40px;
+    }
+    .retainers-section__header h2 { color: var(--near-black); }
+    .retainers-section__header p { color: #666; font-size: 16px; margin-top: 10px; }
+    .retainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      background: rgba(0,0,0,0.08);
+      max-width: var(--max-width);
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .retainer-card { background: var(--white); overflow: hidden; }
+    .retainer-card__head { background: var(--off-white); padding: 28px 32px 24px; border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .retainer-card__head h4 { color: var(--near-black); font-size: 17px; margin-bottom: 6px; }
+    .retainer-card__head p { font-size: 13px; color: #888; }
+    .retainer-tier {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      gap: 16px;
+    }
+    .retainer-tier:last-child { border-bottom: none; }
+    .retainer-tier__name { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--charcoal); }
+    .retainer-tier__qty { font-size: 12px; color: #999; margin-top: 2px; }
+    .retainer-tier__price { font-family: var(--font-display); font-weight: 900; font-size: 16px; color: var(--near-black); white-space: nowrap; }
+
+    /* ── ADD-ONS ── */
+    .addons-section { padding: 64px 24px; background: var(--off-white); }
+    .addons-inner { max-width: var(--max-width); margin: 0 auto; }
+    .addons-inner h3 { font-size: 20px; margin-bottom: 8px; color: var(--near-black); }
+    .addons-inner > p { font-size: 15px; color: #666; margin-bottom: 32px; }
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .addon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--light-gray);
+      gap: 16px;
+      font-size: 14px;
+    }
+    .addon-row:last-child { border-bottom: none; }
+    .addon-row__name { color: var(--charcoal); }
+    .addon-row__price { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--charcoal); white-space: nowrap; }
+
+    @media (max-width: 768px) {
+      .pillar__inner { grid-template-columns: 1fr; gap: 40px; }
+      .pillar__aside { position: static; }
+      .packages-grid { grid-template-columns: 1fr; gap: 2px; }
+      .packages-secondary { grid-template-columns: 1fr; }
+      .pkg-mini { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav" class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/logos/logo-h-white-agency.png" alt="Three Spheres" />
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="nav__cta">Get a quote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95)), url('assets/images/headers/header-services.png'); background-size: cover; background-position: center;">
+    <div class="page-header__inner">
+      <p class="tagline">What we do</p>
+      <h1 class="underline-red">Services & Pricing</h1>
+      <p style="margin-top:16px;color:var(--mid-gray);max-width:540px;font-size:17px;">Three integrated pillars you can engage individually or combine into full end-to-end production. All rates in Philippine Peso (₱).</p>
+    </div>
+  </div>
+
+  <!-- VIDEO EDITING -->
+  <div class="pillar pillar--light" id="editing">
+    <div class="pillar__inner">
+      <div>
+        <div class="pillar__num">01</div>
+        <h2>Video Editing</h2>
+        <p class="pillar__desc">Our specialty. If the files are ready, we edit, polish, and finalize into a great story. From social media cuts to corporate narratives — every frame is intentional.</p>
+        <div class="deliverables">
+          <h4>Deliverables</h4>
+          <ul>
+            <li>Social Media Edits (Reels, TikTok, LinkedIn)</li>
+            <li>Long-form Structured Edit</li>
+            <li>Corporate Narrative Edit</li>
+            <li>Interview & Documentary Edit</li>
+            <li>Corporate AVPs</li>
+            <li>Same-Day Event Edits</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar__aside reveal">
+        <div class="pillar__aside-section">
+          <h4>Who this is for</h4>
+          <p>Brand managers with footage ready to go. HR teams needing recruitment and training videos. Marketing teams building social content pipelines.</p>
+        </div>
+        <div class="pillar__aside-section">
+          <h4>Pricing</h4>
+          <div class="price-list-sm">
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Social Media Edit</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱30,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Long-form Structured Edit</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱82,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Corporate Narrative Edit</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱135,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="pillar__aside-cta">
+          <a href="contact.html" class="btn btn--red">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTION SHOOTS -->
+  <div class="pillar pillar--dark" id="shoots">
+    <div class="pillar__inner">
+      <div>
+        <div class="pillar__num">02</div>
+        <h2>Production Shoots</h2>
+        <p class="pillar__desc">Cinema-grade gear, professional crew, and a director who understands corporate communication. We execute your shoot so you can focus on your stakeholders.</p>
+        <div class="deliverables">
+          <h4>Deliverables</h4>
+          <ul>
+            <li>Executive Interviews</li>
+            <li>Corporate Event Coverage</li>
+            <li>Cinematic Brand Shoots</li>
+            <li>Product Demos on Camera</li>
+            <li>Testimonial Shoots</li>
+            <li>PR Releases & Announcements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar__aside reveal">
+        <div class="pillar__aside-section">
+          <h4>Who this is for</h4>
+          <p>Business development and sales teams launching campaigns. HR teams capturing executive messaging. Corporate communicators who need a dependable crew on location.</p>
+        </div>
+        <div class="pillar__aside-section">
+          <h4>Pricing</h4>
+          <div class="price-list-sm">
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Executive Shoot</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱120,000 – ₱150,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Corporate Event Coverage</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱170,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Cinematic Brand Shoot</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱810,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="pillar__aside-cta">
+          <a href="contact.html" class="btn btn--red">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPT DEVELOPMENT -->
+  <div class="pillar pillar--light" id="concept">
+    <div class="pillar__inner">
+      <div>
+        <div class="pillar__num">03</div>
+        <h2>Concept Development</h2>
+        <p class="pillar__desc">Creative strategy, scripting, and storyboarding — before a single frame is shot. We define the story so production day has zero guesswork.</p>
+        <div class="deliverables">
+          <h4>Deliverables</h4>
+          <ul>
+            <li>Creative Brief Development</li>
+            <li>Scriptwriting</li>
+            <li>Pitch Concepts</li>
+            <li>Storyboarding</li>
+            <li>Corporate Concept Direction</li>
+            <li>Commercial Concept Direction</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar__aside reveal">
+        <div class="pillar__aside-section">
+          <h4>Who this is for</h4>
+          <p>Entrepreneurs and marketers who know what they want to say but need help finding the story. Corporate teams starting a campaign from scratch.</p>
+        </div>
+        <div class="pillar__aside-section">
+          <h4>Pricing</h4>
+          <div class="price-list-sm">
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Scripting</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱35,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Pitch Concept</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱45,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Corporate Concept</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱180,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Commercial Concept</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱270,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="pillar__aside-cta">
+          <a href="contact.html" class="btn btn--red">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENAI & ANIMATION -->
+  <div class="pillar pillar--dark" id="genai">
+    <div class="pillar__inner">
+      <div>
+        <div class="pillar__num">04</div>
+        <h2>GenAI & Animation</h2>
+        <p class="pillar__desc">AI-assisted and hybrid animation production for faster, scalable content. Combine artificial intelligence with cinematic direction for brand films that move at the speed of your campaigns.</p>
+        <div class="deliverables">
+          <h4>Deliverables</h4>
+          <ul>
+            <li>GenAI Story Films</li>
+            <li>AI-Assisted Storyboards</li>
+            <li>Hybrid Motion Videos</li>
+            <li>Animated Brand Narratives</li>
+            <li>AI Corporate Explainers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pillar__aside reveal">
+        <div class="pillar__aside-section">
+          <h4>Who this is for</h4>
+          <p>Marketing teams with tight timelines. Brands that need frequent content output without proportionally scaling production costs.</p>
+        </div>
+        <div class="pillar__aside-section">
+          <h4>Pricing</h4>
+          <div class="price-list-sm">
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">GenAI Story Film</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱170,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">GenAI with Storyboard</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱210,000</span>
+            </div>
+            <div class="price-row-sm">
+              <span class="price-row-sm__name">Hybrid Motion</span>
+              <span class="price-row-sm__dots"></span>
+              <span class="price-row-sm__price">₱250,000</span>
+            </div>
+          </div>
+        </div>
+        <div class="pillar__aside-cta">
+          <a href="contact.html" class="btn btn--red">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTION PACKAGES -->
+  <section class="packages-section">
+    <div class="packages-section__header reveal">
+      <p class="tagline" style="color:rgba(255,255,255,0.4)">Full-service production</p>
+      <h2>Production Packages</h2>
+      <p>End-to-end execution — concept through final delivery.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="pkg-card reveal">
+        <div class="pkg-badge">Entry</div>
+        <div class="pkg-name">Corporate Communication</div>
+        <div class="pkg-desc">Executive messaging — 1-day shoot, cinema gear, lighting, 2 rounds of revisions.</div>
+        <div class="pkg-price">₱256,500 <small>per project</small></div>
+        <a href="contact.html" class="pkg-cta">Get a quote →</a>
+      </div>
+      <div class="pkg-card pkg-card--featured reveal">
+        <div class="pkg-badge">★ Most popular</div>
+        <div class="pkg-name">Brand Story</div>
+        <div class="pkg-desc">Structured storytelling — full creative development, concept, and cinematic production from start to finish.</div>
+        <div class="pkg-price">₱1,012,500 <small>per project</small></div>
+        <a href="contact.html" class="pkg-cta">Get a quote →</a>
+      </div>
+      <div class="pkg-card reveal">
+        <div class="pkg-badge">Premium</div>
+        <div class="pkg-name">Campaign Commercial</div>
+        <div class="pkg-desc">Strategic concept development through cinematic final edit, built for campaign-scale impact.</div>
+        <div class="pkg-price">₱1,093,500 <small>per project</small></div>
+        <a href="contact.html" class="pkg-cta">Get a quote →</a>
+      </div>
+    </div>
+    <div class="packages-secondary">
+      <div class="pkg-mini reveal">
+        <div>
+          <div class="pkg-mini__label">GenAI Production</div>
+          <div class="pkg-mini__name">GenAI Campaign Commercial</div>
+        </div>
+        <div class="pkg-mini__price">₱432,000</div>
+      </div>
+      <div class="pkg-mini reveal">
+        <div>
+          <div class="pkg-mini__label">GenAI Production</div>
+          <div class="pkg-mini__name">GenAI Corporate Story</div>
+        </div>
+        <div class="pkg-mini__price">₱315,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETAINERS -->
+  <section class="retainers-section">
+    <div class="retainers-section__header reveal">
+      <p class="tagline" style="color:rgba(255,255,255,0.4)">Ongoing partnerships</p>
+      <h2>Retainer Partnerships</h2>
+      <p>For teams with consistent, recurring content needs.</p>
+    </div>
+    <div class="retainer-grid reveal">
+      <div class="retainer-card">
+        <div class="retainer-card__head">
+          <h4>Social Content Retainer</h4>
+          <p>Monthly edited videos for social media</p>
+        </div>
+        <div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Foundation</div><div class="retainer-tier__qty">10 videos / month</div></div><span class="retainer-tier__price">₱270,000</span></div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Growth</div><div class="retainer-tier__qty">15 videos / month</div></div><span class="retainer-tier__price">₱405,000</span></div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Scale</div><div class="retainer-tier__qty">20 videos / month</div></div><span class="retainer-tier__price">₱540,000</span></div>
+        </div>
+      </div>
+      <div class="retainer-card">
+        <div class="retainer-card__head">
+          <h4>Production Core Retainer</h4>
+          <p>Dedicated shoot days per month</p>
+        </div>
+        <div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Foundation</div><div class="retainer-tier__qty">5 days / month</div></div><span class="retainer-tier__price">₱675,000</span></div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Growth</div><div class="retainer-tier__qty">10 days / month</div></div><span class="retainer-tier__price">₱1,350,000</span></div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Scale</div><div class="retainer-tier__qty">15 days / month</div></div><span class="retainer-tier__price">₱2,025,000</span></div>
+        </div>
+      </div>
+      <div class="retainer-card">
+        <div class="retainer-card__head">
+          <h4>GenAI Production Retainer</h4>
+          <p>AI-assisted videos per month</p>
+        </div>
+        <div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Foundation</div><div class="retainer-tier__qty">3 videos / month</div></div><span class="retainer-tier__price">₱567,000</span></div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Growth</div><div class="retainer-tier__qty">5 videos / month</div></div><span class="retainer-tier__price">₱945,000</span></div>
+          <div class="retainer-tier"><div><div class="retainer-tier__name">Scale</div><div class="retainer-tier__qty">7 videos / month</div></div><span class="retainer-tier__price">₱1,323,000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD-ONS -->
+  <section class="addons-section">
+    <div class="addons-inner reveal">
+      <h3>Editing Add-Ons & Equipment</h3>
+      <p>Enhancements to complete your production.</p>
+      <div class="addons-grid">
+        <div class="addon-row"><span class="addon-row__name">Dynamic Subtitles</span><span class="addon-row__price">₱8,500</span></div>
+        <div class="addon-row"><span class="addon-row__name">Aspect Ratio Change</span><span class="addon-row__price">₱12,500</span></div>
+        <div class="addon-row"><span class="addon-row__name">Edit Downs</span><span class="addon-row__price">₱27,000</span></div>
+        <div class="addon-row"><span class="addon-row__name">Cinema Kit Rental</span><span class="addon-row__price">₱32,000</span></div>
+        <div class="addon-row"><span class="addon-row__name">DaVinci Color Grading</span><span class="addon-row__price">₱140,000</span></div>
+        <div class="addon-row"><span class="addon-row__name">Directing (per project)</span><span class="addon-row__price">₱150,000 – ₱250,000</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="background:var(--red);padding:80px 24px;text-align:center;">
+    <div class="container">
+      <h2 style="color:var(--white);margin-bottom:12px;">Not sure which service fits?</h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:18px;margin-bottom:32px;">Let's talk. We'll recommend the right combination for your goals and budget.</p>
+      <a href="contact.html" class="btn btn--ghost-white">Start a conversation</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div><img src="assets/logos/logo-h-white-agency.png" alt="Three Spheres" style="height:36px;margin-bottom:16px;" /><p class="footer__desc">A video production agency for corporate communicators.</p></div>
+      <div class="footer__col"><h4>Services</h4><ul>
+        <li><a href="#editing">Video Editing</a></li>
+        <li><a href="#shoots">Production Shoots</a></li>
+        <li><a href="#concept">Concept Development</a></li>
+        <li><a href="#genai">GenAI & Animation</a></li>
+      </ul></div>
+      <div class="footer__col"><h4>Company</h4><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer__col"><h4>Get in touch</h4><ul>
+        <li><a href="mailto:hello@threespheres.net">hello@threespheres.net</a></li>
+        <li><a href="tel:+639178176295">+63 917-817-6295</a></li>
+        <li><span style="color:var(--mid-gray)">Makati, Metro Manila</span></li>
+      </ul></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 Three Spheres Inc.</span><span>A Video Production Agency for Corporate Communicators</span></div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('nav').classList.toggle('nav--open');
+    });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) { el.classList.add('is-visible'); }
+      else { revealObserver.observe(el); }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Three Spheres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 80px;
+      align-items: start;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid rgba(0,0,0,0.12);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--near-black);
+      background: var(--white);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #aaa; }
+    .form-group select option { background: var(--white); color: var(--near-black); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--red); }
+    .form-group textarea { min-height: 140px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .contact-sidebar { position: sticky; top: 100px; }
+    .contact-detail {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .contact-detail__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-detail__label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      margin-bottom: 4px;
+    }
+    .contact-detail__value { font-size: 15px; color: var(--charcoal); }
+    .contact-detail__value a { transition: color var(--transition); }
+    .contact-detail__value a:hover { color: var(--red); }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-sidebar { position: static; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav" class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="assets/logos/logo-h-white-agency.png" alt="Three Spheres" /></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="nav__cta">Get a quote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95)), url('assets/images/headers/header-contact.png'); background-size: cover; background-position: center;">
+    <div class="page-header__inner">
+      <p class="tagline">Start a project</p>
+      <h1 class="underline-red">Get a Quote</h1>
+      <p style="margin-top:16px;color:var(--mid-gray);max-width:520px;font-size:17px;">Tell us what you need. We'll get back to you within 1 business day.</p>
+    </div>
+  </div>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <form action="mailto:hello@threespheres.net" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Juan dela Cruz" required />
+              </div>
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" placeholder="Acme Corp" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="juan@company.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+63 917 000 0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">Project Type</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option value="editing">Video Editing</option>
+                <option value="shoot">Production Shoot</option>
+                <option value="concept">Concept Development</option>
+                <option value="package">Full Production Package</option>
+                <option value="retainer">Retainer Partnership</option>
+                <option value="other">Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell us about your project</label>
+              <textarea id="message" name="message" placeholder="What do you need to communicate? Who's the audience? Any timeline or budget in mind?"></textarea>
+            </div>
+            <button type="submit" class="btn btn--red" style="width:100%;justify-content:center;">Send message</button>
+            <p style="font-size:13px;color:var(--mid-gray);margin-top:12px;text-align:center;">We'll respond within 1 business day.</p>
+          </form>
+        </div>
+
+        <div class="contact-sidebar">
+          <div class="contact-detail">
+            <div class="contact-detail__icon">✉️</div>
+            <div>
+              <div class="contact-detail__label">Email</div>
+              <div class="contact-detail__value"><a href="mailto:hello@threespheres.net">hello@threespheres.net</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail__icon">📞</div>
+            <div>
+              <div class="contact-detail__label">Phone / WhatsApp</div>
+              <div class="contact-detail__value"><a href="tel:+639178176295">+63 917-817-6295</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail__icon">📍</div>
+            <div>
+              <div class="contact-detail__label">Location</div>
+              <div class="contact-detail__value">Makati, Metro Manila<br>Philippines</div>
+            </div>
+          </div>
+          <div style="margin-top:32px;padding:24px;background:var(--white);border:1px solid rgba(0,0,0,0.1);border-radius:8px;">
+            <p class="tagline" style="margin-bottom:8px;">Our 3-step process</p>
+            <ol style="padding-left:20px;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:14px;color:#555;">Get to Know — we listen first</li>
+              <li style="font-size:14px;color:#555;">Plan and Track — clear milestones</li>
+              <li style="font-size:14px;color:#555;">Create and Refine — 2 revision rounds</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div><img src="assets/logos/logo-h-white-agency.png" alt="Three Spheres" style="height:36px;margin-bottom:16px;" /><p class="footer__desc">A video production agency for corporate communicators.</p></div>
+      <div class="footer__col"><h4>Services</h4><ul><li><a href="services.html#editing">Video Editing</a></li><li><a href="services.html#shoots">Production Shoots</a></li><li><a href="services.html#concept">Concept Dev</a></li></ul></div>
+      <div class="footer__col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer__col"><h4>Get in touch</h4><ul><li><a href="mailto:hello@threespheres.net">hello@threespheres.net</a></li><li><a href="tel:+639178176295">+63 917-817-6295</a></li><li><span style="color:var(--mid-gray)">Makati, Metro Manila</span></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 Three Spheres Inc.</span><span>A Video Production Agency for Corporate Communicators</span></div>
+  </footer>
+  <script>
+    window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10);});
+    document.getElementById('navToggle').addEventListener('click',()=>{document.getElementById('nav').classList.toggle('nav--open');});
+  </script>
+</body>
+</html>
